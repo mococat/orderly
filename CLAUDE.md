@@ -1,78 +1,83 @@
 # Orderly - CLAUDE.md
 
-## Project Overview
+## プロジェクト概要
 
-**Orderly** is a personal task management tool for a manager/team leader. It enables "brain-dead" prioritized task execution with AI parallel execution support, Google Calendar integration, and time tracking/analysis.
+**Orderly** は、マネージャー/チームリーダー向けの個人タスク管理ツール。優先度ベースの自動スケジューリング、AI並列実行サポート、Googleカレンダー連携、時間管理・分析機能を備える。
 
-## Tech Stack
+## 技術スタック
 
-- **Frontend:** React + TypeScript + Vite (port 5173)
-- **Backend:** Go + Gin + GORM (port 8081)
-- **DB:** SQLite (file-based, `orderly.db`)
+- **フロントエンド:** React + TypeScript + Vite (ポート 5173)
+- **バックエンド:** Go + Gin + GORM (ポート 8081)
+- **DB:** SQLite (ファイルベース、`orderly.db`)
 
-## Project Structure
+## プロジェクト構成
 
 ```
 orderly/
-├── backend/          # Go API server
+├── backend/          # Go APIサーバー
 │   ├── main.go
 │   ├── go.mod
-│   ├── handlers/     # Gin route handlers
-│   ├── models/       # GORM models
-│   ├── services/     # Business logic (scoring, scheduling)
-│   ├── database/     # DB connection & migration
-│   └── routes/       # Router setup
-├── frontend/         # React app
+│   ├── handlers/     # Ginルートハンドラ
+│   ├── models/       # GORMモデル
+│   ├── services/     # ビジネスロジック（スコアリング、スケジューリング）
+│   ├── database/     # DB接続・マイグレーション
+│   ├── testutil/     # テスト用ヘルパー（in-memory DB）
+│   └── routes/       # ルーター設定
+├── frontend/         # Reactアプリ
 │   ├── src/
-│   │   ├── components/   # React components
-│   │   ├── pages/        # Page-level components
-│   │   ├── api/          # API client
-│   │   ├── types/        # TypeScript types
-│   │   └── hooks/        # Custom hooks
+│   │   ├── components/   # Reactコンポーネント
+│   │   ├── pages/        # ページコンポーネント
+│   │   ├── api/          # APIクライアント
+│   │   ├── types/        # TypeScript型定義
+│   │   ├── hooks/        # カスタムフック
+│   │   └── utils/        # ユーティリティ関数・テスト
 │   ├── package.json
 │   └── vite.config.ts
-├── REQUIREMENTS.md   # Full requirements document
-└── CLAUDE.md         # This file
+├── REQUIREMENTS.md   # 要件定義書
+└── CLAUDE.md         # このファイル
 ```
 
-## Development Commands
+## 開発コマンド
 
-### Backend
+### バックエンド
 ```bash
-cd backend && go run main.go        # Start API server on :8081
-cd backend && go test ./...          # Run all tests
+cd backend && go run main.go        # APIサーバー起動（:8081）
+cd backend && go test ./... -v      # 全テスト実行
 ```
 
-### Frontend
+### フロントエンド
 ```bash
-cd frontend && npm run dev           # Start Vite dev server
-cd frontend && npm run build         # Production build
-cd frontend && npm run lint          # Lint
-cd frontend && npm test              # Run all tests (vitest)
-cd frontend && npm run test:watch    # Run tests in watch mode
+cd frontend && npm run dev           # Vite開発サーバー起動
+cd frontend && npm run build         # プロダクションビルド
+cd frontend && npm run lint          # Lint実行
+cd frontend && npm test              # 全テスト実行（Vitest）
+cd frontend && npm run test:watch    # テストをウォッチモードで実行
 ```
 
-## API Base URL
+## API ベースURL
 
-- Backend: `http://localhost:8081/api`
-- Frontend: `http://localhost:5173`
+- バックエンド: `http://localhost:8081/api`
+- フロントエンド: `http://localhost:5173`
 
-## Key Design Decisions
+## 主要な設計方針
 
-- No authentication (single user tool)
-- SQLite for zero-config database
-- Priority score auto-calculated on task create/update
-- Google Calendar events shown as read-only blocks in timeline
-- Parallel execution lanes: "Self" lane and "AI" lane in daily view
+- 認証なし（個人ツールのため）
+- SQLiteでゼロコンフィグのDB
+- タスク作成・更新時に優先度スコアを自動計算
+- Googleカレンダーのイベントはタイムライン上に読み取り専用ブロックとして表示
+- 並列実行レーン: デイリービューに「Self」レーンと「AI」レーンを配置
 
-## Development Phases
+## 開発フェーズ
 
-See REQUIREMENTS.md Section 9 for full phase breakdown.
-Current focus: Phase 1 (Task CRUD + List view)
+詳細はREQUIREMENTS.mdのセクション9を参照。
 
-## Agent Team Workflow
+## エージェント並列開発ワークフロー
 
-When developing with parallel agents:
-1. API contract (request/response types) must be defined first
-2. Backend agent and Frontend agent can then work in parallel
-3. Both agents should reference REQUIREMENTS.md for specifications
+並列エージェントで開発する場合:
+1. まずAPIコントラクト（リクエスト/レスポンス型）を定義する
+2. バックエンドエージェントとフロントエンドエージェントが並列で作業可能
+3. 両エージェントはREQUIREMENTS.mdの仕様を参照すること
+
+## コミットルール
+
+- コミットメッセージは日本語で記述すること
