@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Core palette */
+  --color-void: #0a0a0f;
+  --color-abyss: #0f0f18;
+  --color-obsidian: #151520;
+  --color-onyx: #1a1a28;
+  --color-graphite: #222233;
+  --color-steel: #2d2d42;
+  --color-ash: #3a3a52;
+  --color-fog: #6b6b88;
+  --color-mist: #9090a8;
+  --color-cloud: #c0c0d0;
+  --color-snow: #e8e8f0;
+
+  /* Accent - electric gradient */
+  --color-ember: #F6AD55;
+  --color-flame: #ED8936;
+  --color-blaze: #DD6B20;
+
+  /* Semantic accent variants */
+  --color-ember-glow: rgba(246, 173, 85, 0.12);
+  --color-ember-soft: rgba(246, 173, 85, 0.06);
+
+  /* Category colors - vivid neon */
+  --color-cat-backend: #818CF8;
+  --color-cat-frontend: #2DD4BF;
+  --color-cat-infra: #FB923C;
+  --color-cat-review: #E879F9;
+  --color-cat-issue: #F472B6;
+  --color-cat-delegate: #38BDF8;
+  --color-cat-reply: #FACC15;
+  --color-cat-routine: #94A3B8;
+  --color-cat-meeting: #FF6B6B;
+
+  /* Status colors */
+  --color-st-todo: #64748B;
+  --color-st-waiting: #FACC15;
+  --color-st-ai: #D946EF;
+  --color-st-progress: #3B82F6;
+  --color-st-review: #F59E0B;
+  --color-st-done: #10B981;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-void);
+  color: var(--color-cloud);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Noise grain overlay */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ash);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fog);
+}
+
+/* Focus ring override */
+*:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+}
+
+/* Heading font */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* Stagger animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-ember {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.4s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.06s; }
+.stagger-3 { animation-delay: 0.09s; }
+.stagger-4 { animation-delay: 0.12s; }
+.stagger-5 { animation-delay: 0.15s; }
+.stagger-6 { animation-delay: 0.18s; }
+.stagger-7 { animation-delay: 0.21s; }
+.stagger-8 { animation-delay: 0.24s; }
+
+/* Glass effect */
+.glass {
+  background: rgba(21, 21, 32, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-hover:hover {
+  background: rgba(26, 26, 40, 0.8);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Glow effects */
+.glow-ember {
+  box-shadow: 0 0 20px rgba(246, 173, 85, 0.15), 0 0 60px rgba(246, 173, 85, 0.05);
+}
+
+.glow-ember-sm {
+  box-shadow: 0 0 10px rgba(246, 173, 85, 0.1);
+}
+
+/* Mesh gradient background */
+.mesh-bg {
+  background:
+    radial-gradient(ellipse 600px 400px at 15% 20%, rgba(129,140,248,0.04), transparent),
+    radial-gradient(ellipse 500px 500px at 85% 60%, rgba(232,121,249,0.03), transparent),
+    radial-gradient(ellipse 400px 300px at 50% 90%, rgba(45,212,191,0.03), transparent),
+    #0a0a0f;
+}
+
+/* Animated gradient border */
+@keyframes borderGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Rainbow subtle bar */
+.priority-rainbow {
+  background: linear-gradient(90deg, #818CF8, #E879F9, #F472B6, #FB923C, #FACC15, #2DD4BF);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease infinite;
+}
+
+/* Button press micro-interaction */
+.btn-press:active {
+  transform: scale(0.96);
+  transition: transform 0.1s ease;
+}
+
+/* Card entrance animation */
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-card-enter {
+  animation: card-enter 0.3s ease-out forwards;
+}
+
+/* Success pulse animation */
+@keyframes success-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.animate-success-pulse {
+  animation: success-pulse 0.6s ease-out;
+}
+
+/* Smooth transition utility */
+.transition-smooth {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}

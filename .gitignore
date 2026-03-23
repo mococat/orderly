@@ -1,0 +1,17 @@
+# Backend
+backend/orderly.db
+backend/tmp/
+backend/calendar_ical_url.txt
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
